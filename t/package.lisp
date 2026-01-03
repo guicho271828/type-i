@@ -17,8 +17,10 @@
 (test test-type
   (is (type= nil (test-type '(ababa ?))))
   (signals failed-type-inference (test-type '(ababa ?)))
+  (signals failed-type-inference (test-type '((lambda (x) (evenp x)) ?)))
   (is (type= 'null (test-type '(eql nil ?))))
   (is (type= 'string (test-type '(stringp ?))))
+  (is (type= 'string (test-type '(string? ?))))
 
   ;; okay when the test is initially typep
   (is (type= 'string (test-type '(typep ? 'string))))
